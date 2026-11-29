@@ -19,7 +19,12 @@ export async function requestNotificationPermission() {
   return permission === "granted";
 }
 
-export function sendNotification(title: string, options?: NotificationOptions) {
+export async function sendNotification(title: string, options?: NotificationOptions) {
+  if (!("Notification" in window)) return;
+  // Permission starts as "default", so ask once; without this no notification was ever shown.
+  if (Notification.permission === "default") {
+    await Notification.requestPermission();
+  }
   if (Notification.permission === "granted") {
     new Notification(title, options);
   }
