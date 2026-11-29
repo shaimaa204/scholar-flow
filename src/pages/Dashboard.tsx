@@ -121,7 +121,7 @@ export const Dashboard = ({ setActiveTab }: { setActiveTab: (tab: string) => voi
   const totalTasks = tasks.length;
   const completionRate = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
 
-  // Mock data for the chart
+  // Sample data: study hours are not tracked yet, so the chart is labelled as a sample in the UI.
   const chartData = [
     { name: language === 'en' ? 'Mon' : 'الاثنين', hours: 4 },
     { name: language === 'en' ? 'Tue' : 'الثلاثاء', hours: 6 },
@@ -134,7 +134,7 @@ export const Dashboard = ({ setActiveTab }: { setActiveTab: (tab: string) => voi
 
   const firstName = user?.displayName?.split(' ')[0] || user?.email?.split('@')[0];
 
-  const aiTips = [
+  const studyTips = [
     { en: "Try the Pomodoro technique for 25 minutes of focused work.", ar: "جرب تقنية البومودورو لمدة 25 دقيقة من العمل المركز." },
     { en: "Active recall is 3x more effective than re-reading notes.", ar: "الاسترجاع النشط أكثر فعالية بـ 3 مرات من إعادة قراءة الملاحظات." },
     { en: "Take a 5-minute walk after 1 hour of studying to boost memory.", ar: "امشِ لمدة 5 دقائق بعد ساعة من الدراسة لتعزيز الذاكرة." },
@@ -143,7 +143,7 @@ export const Dashboard = ({ setActiveTab }: { setActiveTab: (tab: string) => voi
     { en: "Hydration is key! Drink water every 30 minutes.", ar: "الترطيب هو المفتاح! اشرب الماء كل 30 دقيقة." }
   ];
 
-  const dailyTip = aiTips[new Date().getDate() % aiTips.length];
+  const dailyTip = studyTips[new Date().getDate() % studyTips.length];
 
   return (
     <div className="space-y-10 max-w-7xl mx-auto">
@@ -244,10 +244,9 @@ export const Dashboard = ({ setActiveTab }: { setActiveTab: (tab: string) => voi
           <section className="bg-white dark:bg-slate-900 p-8 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-sm">
             <div className="flex items-center justify-between mb-8">
               <h3 className="text-xl font-bold text-slate-800 dark:text-white">{t('studyActivity')}</h3>
-              <select className="bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-xs font-semibold p-2 outline-none dark:text-slate-300">
-                <option>{language === 'en' ? 'Last 7 Days' : 'آخر ٧ أيام'}</option>
-                <option>{language === 'en' ? 'Last Month' : 'الشهر الماضي'}</option>
-              </select>
+              <span className="bg-slate-50 dark:bg-slate-800 rounded-lg text-xs font-semibold p-2 text-slate-500 dark:text-slate-400">
+                {language === 'en' ? 'Sample data' : 'بيانات تجريبية'}
+              </span>
             </div>
             <div className="h-[300px] w-full">
               <ResponsiveContainer width="100%" height="100%">

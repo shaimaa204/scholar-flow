@@ -125,7 +125,7 @@ export const translations: Translations = {
   cancel: { en: 'Cancel', ar: 'إلغاء' },
   analyticsComingSoon: { en: 'Detailed Analytics Coming Soon', ar: 'التحليلات التفصيلية قادمة قريباً' },
   analyticsDesc: { en: "We're refining your study insights with advanced metrics.", ar: 'نحن نعمل على تحسين رؤى دراستك بمقاييس متقدمة.' },
-  aiTip: { en: 'AI School Tip', ar: 'نصيحة دراسية ذكية' },
+  aiTip: { en: 'Study Tip', ar: 'نصيحة دراسية' },
   nextExam: { en: 'Next Exam', ar: 'الاخبار القادم' },
   dailyGoalLabel: { en: "My Goal for Today", ar: 'هدفي لهذا اليوم' },
   dailyGoalPlaceholder: { en: 'e.g. Finish my science project...', ar: 'مثلاً: إنهاء مشروع العلوم...' },
