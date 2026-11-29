@@ -5,7 +5,7 @@ import { useToast } from '../context/ToastContext';
 import { db } from '../lib/firebase';
 import { collection, query, where, onSnapshot, addDoc, serverTimestamp, deleteDoc, doc, updateDoc } from 'firebase/firestore';
 import { motion, AnimatePresence } from 'motion/react';
-import { generateStudySchedule, SchedulePlan } from '../services/geminiService';
+import { generateStudySchedule, SchedulePlan } from '../services/scheduleApi';
 import { sendNotification } from '../lib/utils';
 import { 
   Sparkles, 
